@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="page(titre, contenu)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${titre}">Prêt'Matos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="entete">
+    <h1>Prêt'Matos <small>La Fabrique</small></h1>
+    <nav>
+        <a th:href="@{/materiels}">Matériel</a>
+        <a th:href="@{/materiels/nouveau}">Ajouter</a>
+        <a th:href="@{/emprunts/nouveau}">Emprunter</a>
+        <a th:href="@{/emprunts/retards}">Retards</a>
+    </nav>
+</header>
+<main>
+    <p class="flash succes" th:if="${succes}" th:text="${succes}"></p>
+    <p class="flash erreur" th:if="${erreur}" th:text="${erreur}"></p>
+    <section th:replace="${contenu}">contenu de la page</section>
+</main>
+</body>
+</html>

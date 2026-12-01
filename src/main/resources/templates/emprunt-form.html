@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{mise-en-page :: page(~{::title}, ~{::section})}">
+<head>
+    <title>Enregistrer un emprunt - Prêt'Matos</title>
+</head>
+<body>
+<section>
+    <h2>Enregistrer un emprunt</h2>
+    <p class="flash erreur" th:if="${erreurGlobale}" th:text="${erreurGlobale}"></p>
+    <form th:action="@{/emprunts}" th:object="${form}" method="post">
+        <div class="champ">
+            <label for="materielId">Matériel</label>
+            <select id="materielId" th:field="*{materielId}">
+                <option value="">-- choisir --</option>
+                <option th:each="m : ${materiels}" th:value="${m.id}"
+                        th:text="|${m.numeroInventaire} - ${m.nom}|">CAM-001 - Camera</option>
+            </select>
+            <span class="champ-erreur" th:if="${#fields.hasErrors('materielId')}" th:errors="*{materielId}"></span>
+        </div>
+        <div class="champ">
+            <label for="emprunteur">Emprunteur</label>
+            <input id="emprunteur" type="text" th:field="*{emprunteur}">
+            <span class="champ-erreur" th:if="${#fields.hasErrors('emprunteur')}" th:errors="*{emprunteur}"></span>
+        </div>
+        <div class="champ">
+            <label for="dateEmprunt">Date d'emprunt</label>
+            <input id="dateEmprunt" type="date" th:field="*{dateEmprunt}">
+            <span class="champ-erreur" th:if="${#fields.hasErrors('dateEmprunt')}" th:errors="*{dateEmprunt}"></span>
+        </div>
+        <div class="champ">
+            <label for="dateRetourPrevue">Date de retour prévue</label>
+            <input id="dateRetourPrevue" type="date" th:field="*{dateRetourPrevue}">
+            <span class="champ-erreur" th:if="${#fields.hasErrors('dateRetourPrevue')}"
+                  th:errors="*{dateRetourPrevue}"></span>
+        </div>
+        <button type="submit">Emprunter</button>
+    </form>
+</section>
+</body>
+</html>

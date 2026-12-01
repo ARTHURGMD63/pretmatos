@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{mise-en-page :: page(~{::title}, ~{::section})}">
+<head>
+    <title>Matériel - Prêt'Matos</title>
+</head>
+<body>
+<section>
+    <h2>Matériel</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>N°</th><th>Nom</th><th>Catégorie</th><th>Disponibilité</th><th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ligne : ${lignes}">
+            <td th:text="${ligne.materiel().numeroInventaire}">CAM-001</td>
+            <td th:text="${ligne.materiel().nom}">Camera</td>
+            <td th:text="${ligne.materiel().categorie}">VIDEO</td>
+            <td th:if="${ligne.disponible()}"><span class="badge dispo">Disponible</span></td>
+            <td th:unless="${ligne.disponible()}">
+                <span class="badge pris">Emprunté</span>
+                <span th:text="|${ligne.empruntEnCours().emprunteur}, retour prévu le ${ligne.empruntEnCours().dateRetourPrevue}|"></span>
+            </td>
+            <td>
+                <a class="bouton" th:if="${ligne.disponible()}"
+                   th:href="@{/emprunts/nouveau(materielId=${ligne.materiel().id})}">Emprunter</a>
+                <form th:unless="${ligne.disponible()}" method="post"
+                      th:action="@{/emprunts/{id}/retour(id=${ligne.empruntEnCours().id})}">
+                    <button type="submit">Retour</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>
