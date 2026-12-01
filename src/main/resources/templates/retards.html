@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{mise-en-page :: page(~{::title}, ~{::section})}">
+<head>
+    <title>Retards - Prêt'Matos</title>
+</head>
+<body>
+<section>
+    <h2>Emprunts en retard</h2>
+    <p th:if="${#lists.isEmpty(retards)}">Aucun emprunt en retard.</p>
+    <table th:unless="${#lists.isEmpty(retards)}">
+        <thead>
+        <tr>
+            <th>N°</th><th>Matériel</th><th>Emprunteur</th><th>Retour prévu</th><th>Retard</th><th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ligne : ${retards}">
+            <td th:text="${ligne.emprunt().materiel.numeroInventaire}">VP-001</td>
+            <td th:text="${ligne.emprunt().materiel.nom}">Videoprojecteur</td>
+            <td th:text="${ligne.emprunt().emprunteur}">Paul</td>
+            <td th:text="${ligne.emprunt().dateRetourPrevue}">2026-11-17</td>
+            <td th:text="|${ligne.jours()} jour(s)|">3 jours</td>
+            <td>
+                <form method="post" th:action="@{/emprunts/{id}/retour(id=${ligne.emprunt().id})}">
+                    <button type="submit">Retour</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

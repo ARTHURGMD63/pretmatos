@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{mise-en-page :: page(~{::title}, ~{::section})}">
+<head>
+    <title>Ajouter du matériel - Prêt'Matos</title>
+</head>
+<body>
+<section>
+    <h2>Ajouter du matériel</h2>
+    <form th:action="@{/materiels}" th:object="${form}" method="post">
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" type="text" th:field="*{nom}">
+            <span class="champ-erreur" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+        </div>
+        <div class="champ">
+            <label for="numeroInventaire">Numéro d'inventaire</label>
+            <input id="numeroInventaire" type="text" th:field="*{numeroInventaire}">
+            <span class="champ-erreur" th:if="${#fields.hasErrors('numeroInventaire')}"
+                  th:errors="*{numeroInventaire}"></span>
+        </div>
+        <div class="champ">
+            <label for="categorie">Catégorie</label>
+            <select id="categorie" th:field="*{categorie}">
+                <option value="">-- choisir --</option>
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}">AUDIO</option>
+            </select>
+            <span class="champ-erreur" th:if="${#fields.hasErrors('categorie')}" th:errors="*{categorie}"></span>
+        </div>
+        <button type="submit">Ajouter</button>
+    </form>
+</section>
+</body>
+</html>
