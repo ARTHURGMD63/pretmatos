@@ -30,10 +30,8 @@ public class Emprunt {
     @Column(nullable = false)
     private LocalDate dateRetourPrevue;
 
-    /** Vide tant que le matériel n'est pas rendu. */
     private LocalDate dateRetour;
 
-    /** Constructeur exigé par JPA. */
     protected Emprunt() {
     }
 
@@ -49,7 +47,6 @@ public class Emprunt {
         return dateRetour == null;
     }
 
-    /** R5 : un emprunt déjà rendu ne se rend pas une seconde fois. */
     public void rendre(LocalDate aujourdhui) {
         if (!estEnCours()) {
             throw new RegleMetierException("Cet emprunt a déjà été rendu le " + dateRetour + ".");
@@ -57,12 +54,10 @@ public class Emprunt {
         this.dateRetour = aujourdhui;
     }
 
-    /** Extension 2 : en cours ET prévu strictement avant aujourd'hui. */
     public boolean estEnRetard(LocalDate aujourdhui) {
         return estEnCours() && dateRetourPrevue.isBefore(aujourdhui);
     }
 
-    /** Nombre de jours entre la date prévue et aujourd'hui (0 si pas en retard). */
     public long joursDeRetard(LocalDate aujourdhui) {
         return estEnRetard(aujourdhui)
                 ? ChronoUnit.DAYS.between(dateRetourPrevue, aujourdhui)

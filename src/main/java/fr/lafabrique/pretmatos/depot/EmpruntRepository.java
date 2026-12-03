@@ -14,17 +14,14 @@ import fr.lafabrique.pretmatos.domaine.Emprunt;
 
 public interface EmpruntRepository extends JpaRepository<Emprunt, Long> {
 
-    /** R4 : ce matériel a-t-il déjà un emprunt en cours ? */
     boolean existsByMaterielIdAndDateRetourIsNull(Long materielId);
 
-    /** L'emprunt en cours d'un matériel (au plus un, grâce à R4). */
     Optional<Emprunt> findByMaterielIdAndDateRetourIsNull(Long materielId);
 
     /** Tous les emprunts en cours, avec leur matériel chargé (1 seule requête). */
     @Query("select e from Emprunt e join fetch e.materiel where e.dateRetour is null")
     List<Emprunt> findEnCours();
 
-    /** Un emprunt avec son matériel chargé (nécessaire car open-in-view=false). */
     @Query("select e from Emprunt e join fetch e.materiel where e.id = :id")
     Optional<Emprunt> findAvecMaterielParId(@Param("id") Long id);
 
@@ -36,7 +33,7 @@ public interface EmpruntRepository extends JpaRepository<Emprunt, Long> {
            """)
     List<Emprunt> findEnRetard(@Param("aujourdhui") LocalDate aujourdhui);
 
-    /** Extension 1 : historique d'un emprunteur, paginé en base, du plus récent au plus ancien. */
+    /** Extension 1 : historique d'un emprunteur, du plus récent au plus ancien. */
     @Query(value = """
                    select e from Emprunt e join fetch e.materiel
                    where e.emprunteur = :emprunteur
