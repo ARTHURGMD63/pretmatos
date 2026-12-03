@@ -41,12 +41,10 @@ public class PretService {
         this.proprietes = proprietes;
     }
 
-    /** « Aujourd'hui » vient toujours de l'horloge injectée. */
     public LocalDate aujourdhui() {
         return LocalDate.now(clock);
     }
 
-    // ------------------------------------------------------------------ lecture
 
     public List<MaterielAvecEmprunt> lister(Boolean disponible) {
         Map<Long, Emprunt> enCours = emprunts.findEnCours().stream()
@@ -65,7 +63,6 @@ public class PretService {
         return new MaterielAvecEmprunt(materiel, enCours);
     }
 
-    // ------------------------------------------------------------------ écritures
 
     /**le numéro d'inventaire est unique. */
     @Transactional
@@ -83,11 +80,9 @@ public class PretService {
     @Transactional
     public Emprunt emprunter(Long materielId, String emprunteur,
                              LocalDate dateEmprunt, LocalDate dateRetourPrevue) {
-        // le matériel existe et est actif
         Materiel materiel = materiels.findByIdAndActifTrue(materielId)
                 .orElseThrow(() -> new IntrouvableException("Matériel " + materielId + " introuvable."));
 
-        // la date de retour prévue n'est pas avant la date d'emprunt
         if (dateRetourPrevue.isBefore(dateEmprunt)) {
             throw new RegleMetierException(
                     "La date de retour prévue ne peut pas précéder la date d'emprunt.");
@@ -114,13 +109,11 @@ public class PretService {
     public Emprunt rendre(Long empruntId) {
         Emprunt emprunt = emprunts.findAvecMaterielParId(empruntId)
                 .orElseThrow(() -> new IntrouvableException("Emprunt " + empruntId + " introuvable."));
-        emprunt.rendre(aujourdhui());   // l'UPDATE part à la fin de la transaction
+        emprunt.rendre(aujourdhui());  
         return emprunt;
     }
 
-    // ------------------------------------------------------------------ extensions
 
-    /** emprunts en cours dont la date prévue est strictement avant aujourd'hui */
     public List<Emprunt> retards() {
         return emprunts.findEnRetard(aujourdhui());
     }
